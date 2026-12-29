@@ -1,0 +1,16 @@
+{
+  "notes": [
+    { "id": "p1", "item": "Rice", "unit": "1 kg", "market": "Township Bazaar", "price": 62, "currency": "INR", "date": "2026-12-20", "note": "Sona masoori, stall 4. Price posted on the board." },
+    { "id": "p2", "item": "Rice", "unit": "1 kg", "market": "Weekly Haat", "price": 58, "currency": "INR", "date": "2026-12-21", "note": "Same grade as bazaar, Sunday haat only." },
+    { "id": "p3", "item": "Rice", "unit": "1 kg", "market": "Corner Shop", "price": 68, "currency": "INR", "date": "2026-12-22", "note": "Packaged bag, open late." },
+    { "id": "p4", "item": "Tomato", "unit": "1 kg", "market": "Township Bazaar", "price": 36, "currency": "INR", "date": "2026-12-22", "note": "Firm fruit, morning rate." },
+    { "id": "p5", "item": "Tomato", "unit": "1 kg", "market": "Weekly Haat", "price": 28, "currency": "INR", "date": "2026-12-21", "note": "Heaped pile near the entrance." },
+    { "id": "p6", "item": "Onion", "unit": "1 kg", "market": "Township Bazaar", "price": 42, "currency": "INR", "date": "2026-12-22", "note": "Dry onions, no sprouting." },
+    { "id": "p7", "item": "Onion", "unit": "1 kg", "market": "Corner Shop", "price": 48, "currency": "INR", "date": "2026-12-23", "note": "Loose onions in a crate by the door." },
+    { "id": "p8", "item": "Milk", "unit": "1 litre", "market": "Corner Shop", "price": 56, "currency": "INR", "date": "2026-12-23", "note": "Toned milk pouch." },
+    { "id": "p9", "item": "Milk", "unit": "1 litre", "market": "Township Bazaar", "price": 54, "currency": "INR", "date": "2026-12-20", "note": "Dairy counter, morning delivery." },
+    { "id": "p10", "item": "Eggs", "unit": "12 pcs", "market": "Corner Shop", "price": 84, "currency": "INR", "date": "2026-12-23", "note": "Tray of 12, medium size." },
+    { "id": "p11", "item": "Cooking oil", "unit": "1 litre", "market": "Township Bazaar", "price": 148, "currency": "INR", "date": "2026-12-19", "note": "Groundnut oil, sealed bottle." },
+    { "id": "p12", "item": "Cooking oil", "unit": "1 litre", "market": "Weekly Haat", "price": 142, "currency": "INR", "date": "2026-12-21", "note": "Same brand, haat discount stall." }
+  ]
+}
