@@ -16,18 +16,29 @@ async function loadNotes() {
   countEl.textContent = `${data.notes.length} of ${data.total} notes`;
   listEl.innerHTML = "";
   if (!data.notes.length) {
-    listEl.innerHTML = `<p>No price notes match that search.</p>`;
+    listEl.innerHTML = `<div class="empty-state"><p>No price notes match that search.</p></div>`;
     return;
   }
   for (const note of data.notes) {
     const card = document.createElement("article");
     card.className = "card";
     card.innerHTML = `
-      <h3>${escapeHtml(note.item)} · ${escapeHtml(note.unit)}</h3>
-      <p class="meta">${escapeHtml(note.market)} · ${escapeHtml(note.date)}</p>
-      <p class="price">₹${Number(note.price).toFixed(0)}</p>
-      <p>${escapeHtml(note.note)}</p>
-      <p class="meta">Seen range for this item: ₹${note.lowest}–₹${note.highest}${note.isLatest ? ' · <span class="pill">latest at this market</span>' : ""}</p>
+      <div class="card-top">
+        <div>
+          <div class="chip-row">
+            <span class="market-chip ${marketClass(note.market)}">${escapeHtml(note.market)}</span>
+            ${note.isLatest ? '<span class="pill">latest at this market</span>' : ""}
+          </div>
+          <h3>${escapeHtml(note.item)}</h3>
+          <p class="unit">${escapeHtml(note.unit)}</p>
+        </div>
+        <p class="price">₹${Number(note.price).toFixed(0)}</p>
+      </div>
+      <p class="note">${escapeHtml(note.note)}</p>
+      <div class="card-foot">
+        <p class="meta">${escapeHtml(formatDate(note.date))}</p>
+        <span class="range">Seen range ₹${note.lowest}–₹${note.highest}</span>
+      </div>
     `;
     listEl.appendChild(card);
   }
@@ -49,11 +60,14 @@ formEl.addEventListener("submit", async (event) => {
   });
   const data = await res.json();
   if (!res.ok) {
+    formMsg.className = "msg err";
     formMsg.textContent = data.error || "Could not save the price note.";
     return;
   }
   formEl.reset();
+  formMsg.className = "msg ok";
   formMsg.textContent = "Price note saved.";
+  formMsg.scrollIntoView({ block: "nearest" });
   await loadNotes();
 });
 
@@ -61,12 +75,26 @@ resetBtn.addEventListener("click", async () => {
   await fetch("/api/reset", { method: "POST" });
   searchEl.value = "";
   marketEl.value = "";
+  formMsg.className = "msg";
   formMsg.textContent = "";
   await loadNotes();
 });
 
 searchEl.addEventListener("input", loadNotes);
 marketEl.addEventListener("change", loadNotes);
+
+function marketClass(market) {
+  if (market === "Township Bazaar") return "market-bazaar";
+  if (market === "Weekly Haat") return "market-haat";
+  if (market === "Corner Shop") return "market-shop";
+  return "market-other";
+}
+
+function formatDate(value) {
+  const date = new Date(value + "T00:00:00");
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
 
 function escapeHtml(value) {
   return String(value)
