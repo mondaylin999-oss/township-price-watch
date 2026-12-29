@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Township Price Watch — practice build</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="banner">PRACTICE BUILD, NOT A SUBMISSION. DevSprint India problem statements come out 6 Feb 2027. Pre-built projects are prohibited.</div>
+    <header class="top">
+      <div>
+        <p class="kicker">Local market price notes</p>
+        <h1>Township Price Watch</h1>
+        <p class="lede">Record what staple goods cost at the bazaar, weekly haat, and corner shop. Search an item and compare markets.</p>
+      </div>
+      <button type="button" id="resetBtn" class="ghost">Reset demo data</button>
+    </header>
+
+    <section class="toolbar">
+      <label>
+        Search
+        <input id="search" type="search" placeholder="Try rice, milk, or oil" />
+      </label>
+      <label>
+        Market
+        <select id="market">
+          <option value="">All markets</option>
+        </select>
+      </label>
+      <p id="count" class="count"></p>
+    </section>
+
+    <main class="layout">
+      <section>
+        <h2>Price notes</h2>
+        <div id="list" class="cards"></div>
+      </section>
+      <form id="priceForm" class="panel">
+        <h2>Add a price note</h2>
+        <label>Item <input name="item" required maxlength="40" placeholder="e.g. rice" /></label>
+        <label>Unit <input name="unit" required maxlength="20" placeholder="e.g. 1 kg" /></label>
+        <label>Market
+          <select name="market" required>
+            <option>Township Bazaar</option>
+            <option>Weekly Haat</option>
+            <option>Corner Shop</option>
+          </select>
+        </label>
+        <label>Price (INR) <input name="price" type="number" min="1" step="0.5" required /></label>
+        <label>Date <input name="date" type="date" /></label>
+        <label>Note <textarea name="note" rows="3" maxlength="240" placeholder="Stall, quality, time of day"></textarea></label>
+        <button type="submit">Save price note</button>
+        <p id="formMsg" class="msg" role="status"></p>
+      </form>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
