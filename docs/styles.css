@@ -1,0 +1,42 @@
+:root {
+  --ink: #1f2a1c;
+  --muted: #5d6a57;
+  --paper: #f3f6ea;
+  --card: #fffef8;
+  --line: #d5ddc8;
+  --accent: #c45c26;
+  --leaf: #2f6b3a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); }
+.banner {
+  background: #7a1f1f;
+  color: white;
+  text-align: center;
+  padding: 10px 16px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+.top, .toolbar, .layout { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+.top { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0 8px; }
+.kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; color: var(--leaf); margin: 0 0 6px; font-family: ui-sans-serif, system-ui, sans-serif; }
+h1 { margin: 0; font-size: 40px; }
+.lede { color: var(--muted); max-width: 44rem; }
+.toolbar { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: end; padding: 8px 0 20px; }
+label { display: grid; gap: 6px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { width: 100%; border: 1px solid var(--line); background: white; padding: 10px 12px; border-radius: 8px; }
+.layout { display: grid; grid-template-columns: 1.5fr 0.8fr; gap: 20px; padding-bottom: 40px; }
+.cards { display: grid; gap: 12px; }
+.card, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.card h3 { margin: 0 0 4px; }
+.price { font-size: 28px; color: var(--accent); margin: 6px 0; }
+.meta, .count, .msg { color: var(--muted); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; }
+.pill { display: inline-block; background: #e5efd8; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-family: ui-sans-serif, system-ui, sans-serif; }
+.panel { display: grid; gap: 10px; align-content: start; }
+button { background: var(--leaf); color: white; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-family: ui-sans-serif, system-ui, sans-serif; }
+button.ghost { background: transparent; color: var(--leaf); border: 1px solid var(--leaf); align-self: flex-start; height: auto; }
+@media (max-width: 800px) {
+  .toolbar, .layout, .top { grid-template-columns: 1fr; display: grid; }
+}
