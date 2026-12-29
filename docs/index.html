@@ -4,26 +4,51 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Township Price Watch — practice build</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23173044'/%3E%3Crect x='8' y='18' width='32' height='20' rx='4' fill='%23F4C56A'/%3E%3Cpath d='M12 18 24 9l12 9' stroke='%23F4C56A' stroke-width='3' fill='none'/%3E%3Ccircle cx='24' cy='28' r='5' fill='%23173044'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="banner">PRACTICE BUILD, NOT A SUBMISSION. DevSprint India problem statements come out 6 Feb 2027. Pre-built projects are prohibited.</div>
-    <header class="top">
-      <div>
-        <p class="kicker">Local market price notes</p>
-        <h1>Township Price Watch</h1>
-        <p class="lede">Record what staple goods cost at the bazaar, weekly haat, and corner shop. Search an item and compare markets.</p>
+    <div class="banner" role="note">
+      PRACTICE BUILD, NOT A SUBMISSION. DevSprint India problem statements come out 6 Feb 2027. Pre-built projects are prohibited.
+    </div>
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="18" width="36" height="22" rx="4" fill="#F4C56A" />
+              <path d="M10 18 24 8l14 10" stroke="#F4C56A" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="24" cy="29" r="6" fill="#1B3A4B" />
+              <path d="M24 25.5v7M21 29h6" stroke="#F4C56A" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p class="kicker">Local market price notes</p>
+            <h1>Township Price Watch</h1>
+            <p class="lede">Record what staple goods cost at the bazaar, weekly haat, and corner shop. Search an item and compare markets.</p>
+          </div>
+        </div>
+        <div class="masthead-actions">
+          <p class="demo-chip">Demo mode · practice data</p>
+          <button type="button" id="resetBtn" class="ghost">Reset demo data</button>
+        </div>
       </div>
-      <button type="button" id="resetBtn" class="ghost">Reset demo data</button>
     </header>
 
-    <section class="toolbar">
-      <label>
-        Search
+    <section class="toolbar" aria-label="Search and filter price notes">
+      <label class="field search-field">
+        <span>Search</span>
         <input id="search" type="search" placeholder="Try rice, milk, or oil" />
       </label>
-      <label>
-        Market
+      <label class="field">
+        <span>Market</span>
         <select id="market">
           <option value="">All markets</option>
         </select>
@@ -32,28 +57,41 @@
     </section>
 
     <main class="layout">
-      <section>
-        <h2>Price notes</h2>
+      <section class="board" aria-labelledby="notesHeading">
+        <div class="section-head">
+          <h2 id="notesHeading">Price notes</h2>
+          <a class="jump-link" href="#priceForm">Add a note</a>
+        </div>
         <div id="list" class="cards"></div>
       </section>
       <form id="priceForm" class="panel">
-        <h2>Add a price note</h2>
-        <label>Item <input name="item" required maxlength="40" placeholder="e.g. rice" /></label>
-        <label>Unit <input name="unit" required maxlength="20" placeholder="e.g. 1 kg" /></label>
-        <label>Market
-          <select name="market" required>
-            <option>Township Bazaar</option>
-            <option>Weekly Haat</option>
-            <option>Corner Shop</option>
-          </select>
-        </label>
-        <label>Price (INR) <input name="price" type="number" min="1" step="0.5" required /></label>
-        <label>Date <input name="date" type="date" /></label>
-        <label>Note <textarea name="note" rows="3" maxlength="240" placeholder="Stall, quality, time of day"></textarea></label>
+        <div class="panel-head">
+          <p class="kicker">New observation</p>
+          <h2>Add a price note</h2>
+          <p class="panel-copy">Log today’s stall price for shoppers to compare.</p>
+        </div>
+        <div class="form-grid">
+          <label class="field">Item <input name="item" required maxlength="40" placeholder="e.g. rice" /></label>
+          <label class="field">Unit <input name="unit" required maxlength="20" placeholder="e.g. 1 kg" /></label>
+          <label class="field">Market
+            <select name="market" required>
+              <option>Township Bazaar</option>
+              <option>Weekly Haat</option>
+              <option>Corner Shop</option>
+            </select>
+          </label>
+          <label class="field">Price (INR) <input name="price" type="number" min="1" step="0.5" required /></label>
+          <label class="field span-2">Date <input name="date" type="date" /></label>
+          <label class="field span-2">Note <textarea name="note" rows="2" maxlength="240" placeholder="Stall, quality, time of day"></textarea></label>
+        </div>
         <button type="submit">Save price note</button>
         <p id="formMsg" class="msg" role="status"></p>
       </form>
     </main>
+
+    <footer class="site-foot">
+      <p>Township Price Watch keeps local notes for item, unit, market, price, and date. PRACTICE BUILD, NOT A SUBMISSION.</p>
+    </footer>
     <script src="./static-api.js"></script>
     <script src="app.js"></script>
   </body>
